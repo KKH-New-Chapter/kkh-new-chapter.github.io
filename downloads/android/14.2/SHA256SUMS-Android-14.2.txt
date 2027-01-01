@@ -1,2 +1,2 @@
-5c6c3efc3a20f9b161483667477613b12d2b443873a23e1bb77c78d3c98652f5  Project-Hollywood-Version14.2-Android-Standard-Setup-Beta.zip
-929230a895d13bacc5600aea6c715d8cd3980bd7ba172b6987aa7feb2d84b334  Project-Hollywood-Version14.2-Android-Unlimited-Setup-Beta.zip
+129f8c65f7e62c7506ce39e76b3622548569a9adce7490478922d6fa3855498d  Project-Hollywood-Version14.2-Android-Standard-Setup-UploadSave.zip
+33baec6bc2e8f3b0ab9d411fb56d6fcd732a70c3effb095b4c439b5f9e25b246  Project-Hollywood-Version14.2-Android-Unlimited-Setup-UploadSave.zip
