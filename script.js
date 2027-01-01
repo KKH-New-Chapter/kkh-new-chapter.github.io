@@ -19,3 +19,39 @@ document.querySelectorAll('[data-image]').forEach(button => button.addEventListe
 }));
 document.getElementById('close-lightbox').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {if (event.target === dialog) dialog.close();});
+
+// Assemble a public GitHub issue draft. The player reviews and submits it themselves.
+const supportReport = document.getElementById('support-report-form');
+if (supportReport) {
+  supportReport.addEventListener('submit', event => {
+    const value = id => document.getElementById(id).value.trim();
+    const summary = value('report-title');
+    const description = value('report-details');
+    if (!summary || !description) {
+      event.preventDefault();
+      const invalid = document.getElementById(!summary ? 'report-title' : 'report-details');
+      invalid.value = '';
+      invalid.reportValidity();
+      return;
+    }
+    const category = value('report-category');
+    const tag = category === 'Other support' || category === 'Installation or update' || category === 'Save or progress' ? 'Support' : 'Bug';
+    document.getElementById('report-issue-title').value = '[' + tag + '] ' + summary;
+    document.getElementById('report-issue-body').value = [
+      '## Problem',
+      description,
+      '',
+      '## Environment',
+      '- Platform: ' + value('report-platform'),
+      '- Version: ' + value('report-version'),
+      '- Device: ' + (value('report-device') || 'Not provided'),
+      '- Category: ' + category,
+      '',
+      '## Steps to reproduce',
+      value('report-steps') || 'Not provided',
+      '',
+      '## Screenshots or additional information',
+      'Attach screenshots here if available. Remove any personal information first.'
+    ].join('\n');
+  });
+}
