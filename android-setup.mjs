@@ -52,12 +52,12 @@ if(typeof document!=='undefined'){
  const $=id=>document.getElementById(id);let url;const edition=new URLSearchParams(location.search).get('edition');
  const editions={standard:'Standard',unlimited:'Unlimited'},chosen=Object.hasOwn(editions,edition)?editions[edition]:null;
  const inputs=chosen?[$('original')]:[$('kit'),$('original')];
- if(chosen){$('kit-step').hidden=true;$('edition-heading').textContent=chosen+' • Version 14.2';$('edition-info').textContent=chosen==='Unlimited'?'Unlimited diamonds, K-stars, cash and energy.':'Standard gameplay with normal resource rules.';}
+ if(chosen){$('kit-step').hidden=true;$('edition-heading').textContent=chosen+' • Version 14.3';$('edition-info').textContent=chosen==='Unlimited'?'Unlimited diamonds, K-stars, cash and energy.':'Standard gameplay with normal resource rules.';}
  const enable=()=>$('build').disabled=!inputs.every(x=>x.files.length===1);
  inputs.forEach(x=>x.addEventListener('change',enable));enable();
  $('build').addEventListener('click',async()=>{if(url){URL.revokeObjectURL(url);url=null;}$('download').hidden=true;$('build').disabled=true;inputs.forEach(x=>x.disabled=true);$('progress').hidden=false;
-  try{let kit=$('kit').files[0];if(chosen){$('status').textContent='Downloading the signed '+chosen+' update…';const response=await fetch('downloads/android/14.2/Project-Hollywood-Version14.2-Android-'+chosen+'-Setup-UploadSave.zip');assert(response.ok,'Update download unavailable. Please try again.');kit=await response.blob();}
-  const r=await buildApk($('original').files[0],kit,(stage,p)=>{$('status').textContent=stage+' '+Math.round(p*100)+'%';$('progress').value=p;});url=URL.createObjectURL(r.apk);$('download').href=url;$('download').download='Project-Hollywood-Version14.2-Android-'+r.edition+'.apk';$('download').hidden=false;$('status').textContent=(r.privateTest?'Verified private test candidate. ':'Verified signed 14.2 beta. ')+'Your APK is ready to download. No game or save has been installed.';}
+  try{let kit=$('kit').files[0];if(chosen){$('status').textContent='Downloading the signed '+chosen+' update…';const response=await fetch('downloads/android/14.3/Project-Hollywood-Version14.3-Android-'+chosen+'-Setup.zip');assert(response.ok,'Update download unavailable. Please try again.');kit=await response.blob();}
+  const r=await buildApk($('original').files[0],kit,(stage,p)=>{$('status').textContent=stage+' '+Math.round(p*100)+'%';$('progress').value=p;});url=URL.createObjectURL(r.apk);$('download').href=url;$('download').download='Project-Hollywood-Version14.3-Android-'+r.edition+'.apk';$('download').hidden=false;$('status').textContent=(r.privateTest?'Verified private test candidate. ':'Verified signed 14.3 beta. ')+'Your APK is ready to download. No game or save has been installed.';}
   catch(e){$('status').textContent=e.message||'Setup could not be verified.';$('progress').hidden=true;}
   finally{inputs.forEach(x=>x.disabled=false);enable();}
  });
