@@ -55,3 +55,15 @@ if (supportReport) {
     ].join('\n');
   });
 }
+
+// Match the game's New Year seasonal artwork using the player's local calendar.
+function refreshDownloadIcons(){
+  const now=new Date(),month=now.getMonth()+1,day=now.getDate();
+  const festive=(month===12&&day===31)||(month===1&&day===1);
+  const src=festive?'new-year-app-icon.png':'classic-app-icon.png';
+  document.querySelectorAll('#downloads .download-app-icon').forEach(icon=>{
+    if(icon.getAttribute('src')!==src)icon.setAttribute('src',src);
+  });
+}
+refreshDownloadIcons();
+setInterval(refreshDownloadIcons,60000);
