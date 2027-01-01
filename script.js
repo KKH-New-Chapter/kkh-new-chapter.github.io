@@ -64,6 +64,9 @@ function refreshDownloadIcons(){
   document.querySelectorAll('#downloads .download-app-icon').forEach(icon=>{
     if(icon.getAttribute('src')!==src)icon.setAttribute('src',src);
   });
+  document.querySelectorAll("#downloads [data-seasonal-download]").forEach(link=>{
+    link.href=festive?link.dataset.newYear:link.dataset.classic;
+  });
 }
 refreshDownloadIcons();
 setInterval(refreshDownloadIcons,60000);
